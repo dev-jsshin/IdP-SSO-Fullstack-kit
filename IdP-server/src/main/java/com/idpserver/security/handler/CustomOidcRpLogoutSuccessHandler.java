@@ -3,6 +3,8 @@ package com.idpserver.security.handler;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.security.oauth2.server.authorization.oidc.authentication.OidcLogoutAuthenticationToken;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.oauth2.core.OAuth2Error;
@@ -43,6 +45,7 @@ public class CustomOidcRpLogoutSuccessHandler implements AuthenticationSuccessHa
     private final JwtDecoder jwtDecoder;
 
     private final RedirectStrategy redirectStrategy = new DefaultRedirectStrategy();
+    private final SecurityContextLogoutHandler logoutHandler = new SecurityContextLogoutHandler();
 
     private String defaultTargetUrl = "/"; // TODO: 기본 URL 설정 필요
 
@@ -96,7 +99,14 @@ public class CustomOidcRpLogoutSuccessHandler implements AuthenticationSuccessHa
             throw createConfigurationError("id_token_hint가 누락되었습니다.");
         }
 
-        // 3. Back-Channel Logout 트리거 시도 (Back-Channel Logout Notification 실패 시에도 로그아웃 성공 처리)
+        // 3. IdP 세션 종료 (남아 있으면 로그아웃 후에도 재인증 없이 인가 코드가 발급됨)
+        if (authentication instanceof OidcLogoutAuthenticationToken logoutToken
+                && logoutToken.isPrincipalAuthenticated()
+                && StringUtils.hasText(logoutToken.getSessionId())) {
+            this.logoutHandler.logout(request, response, (Authentication) logoutToken.getPrincipal());
+        }
+
+        // 4. Back-Channel Logout 트리거 시도 (Back-Channel Logout Notification 실패 시에도 로그아웃 성공 처리)
         if (StringUtils.hasText(subject) && StringUtils.hasText(sessionId) && StringUtils.hasText(clientId)) {
             log.info("[LogoutSuccessHandler] 유효한 사용자 및 세션 정보 확인. Back-Channel Logout 트리거 시도");
             try {
@@ -111,14 +121,12 @@ public class CustomOidcRpLogoutSuccessHandler implements AuthenticationSuccessHa
             log.info("[LogoutSuccessHandler] Back-Channel Logout 트리거에 필요한 정보(subject, sessionId, clientId)가 부족합니다.");
         }
 
-        // 4. REDIRECT URL 결정 및 검증
+        // 5. REDIRECT URL 결정 및 검증
         String targetUrl = determineAndValidateRedirectUrl(clientId, postLogoutRedirectUri, state);
 
-        // 5. REDIRECT 수행
+        // 6. REDIRECT 수행
         log.info("[LogoutSuccessHandler] 모든 처리가 완료되어 사용자를 최종 REDIRECT_URL로 이동시킵니다: [{}]", targetUrl);
         this.redirectStrategy.sendRedirect(request, response, targetUrl);
-
-        // TODO: 6. 세션 정보 삭제
     }
 
     /**
