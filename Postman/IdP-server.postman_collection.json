@@ -46,12 +46,12 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:7555/oauth2/authorize?response_type=code&client_id=web-app&scope=openid&redirect_uri=https://oauth.pstmn.io/v1/callback&state=ssssttttaaaatttee",
+					"raw": "http://localhost:8443/oauth2/authorize?response_type=code&client_id=web-app&scope=openid&redirect_uri=https://oauth.pstmn.io/v1/callback&state=ssssttttaaaatttee",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "7555",
+					"port": "8443",
 					"path": [
 						"oauth2",
 						"authorize"
@@ -123,12 +123,12 @@
 					]
 				},
 				"url": {
-					"raw": "http://localhost:7555/oauth2/token",
+					"raw": "http://localhost:8443/oauth2/token",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "7555",
+					"port": "8443",
 					"path": [
 						"oauth2",
 						"token"
@@ -338,12 +338,12 @@
 					]
 				},
 				"url": {
-					"raw": "http://localhost:7555/oauth2/token",
+					"raw": "http://localhost:8443/oauth2/token",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "7555",
+					"port": "8443",
 					"path": [
 						"oauth2",
 						"token"
@@ -448,12 +448,12 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:7555/connect/logout?state=ssssttttaaaatttee&post_logout_redirect_uri=https://google.com&id_token_hint=eyJraWQiOiI5MDUyN2JkMy0xNGNkLTRjMDktOWJkMS01ZmE0YTY4NDlhM2MiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImF1ZCI6IndlYi1hcHAiLCJhenAiOiJ3ZWItYXBwIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo3NTU1IiwiZXhwIjoxNzQ0NzY0NDgyLCJpYXQiOjE3NDQ3NjI2ODIsImp0aSI6ImU4YjMyNzdhLTljNDQtNGVhNS1hNzY3LWU3YTcwNWUyZGQwNyIsInNpZCI6IlRiYkNjYm1zMHVyQjBhcHUwWlc2RHFncHd5X0pZVktTRnpFNWJ1OXBLQkEifQ.NA2eJ50brqAOb-4lYm4GK9jYWylMw_O4maf1qeA9sVaAY8YlLZKYC_WoDTVo-mgfaTpVHQIYDzaY5uMcwJbKk4-2JHG4Q_3dvA56GFcqMJUXTuz0dvgrq8Al63CgBBdzf6iMRrjsqjItmi_vno0LeUg2tt1gOfWzPEXc3kKAgDtyukxFsOfsHSy1AtjYE1dPsFKqyeLlevm_bbUku9xHz100xyPM8ZE3At-hbR6F9l6WWwtw7zFMHLZSUN-TZ5zal5rS10tXlH7Qrx3BOm5NVFlVPFBtbd6W2vWV1wMEpEyPS1yK-y5tKBre5TBRKth8hEt3TSYriUQqHREXIyS8NQ",
+					"raw": "http://localhost:8443/connect/logout?state=ssssttttaaaatttee&post_logout_redirect_uri=https://google.com&id_token_hint=eyJraWQiOiI5MDUyN2JkMy0xNGNkLTRjMDktOWJkMS01ZmE0YTY4NDlhM2MiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImF1ZCI6IndlYi1hcHAiLCJhenAiOiJ3ZWItYXBwIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo3NTU1IiwiZXhwIjoxNzQ0NzY0NDgyLCJpYXQiOjE3NDQ3NjI2ODIsImp0aSI6ImU4YjMyNzdhLTljNDQtNGVhNS1hNzY3LWU3YTcwNWUyZGQwNyIsInNpZCI6IlRiYkNjYm1zMHVyQjBhcHUwWlc2RHFncHd5X0pZVktTRnpFNWJ1OXBLQkEifQ.NA2eJ50brqAOb-4lYm4GK9jYWylMw_O4maf1qeA9sVaAY8YlLZKYC_WoDTVo-mgfaTpVHQIYDzaY5uMcwJbKk4-2JHG4Q_3dvA56GFcqMJUXTuz0dvgrq8Al63CgBBdzf6iMRrjsqjItmi_vno0LeUg2tt1gOfWzPEXc3kKAgDtyukxFsOfsHSy1AtjYE1dPsFKqyeLlevm_bbUku9xHz100xyPM8ZE3At-hbR6F9l6WWwtw7zFMHLZSUN-TZ5zal5rS10tXlH7Qrx3BOm5NVFlVPFBtbd6W2vWV1wMEpEyPS1yK-y5tKBre5TBRKth8hEt3TSYriUQqHREXIyS8NQ",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
-					"port": "7555",
+					"port": "8443",
 					"path": [
 						"connect",
 						"logout"
