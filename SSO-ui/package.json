@@ -6,7 +6,7 @@
   "scripts": {
     "start": "env-cmd -f .env vite",
     "build:dev": "env-cmd -f .env.dev vite build",
-    "build:live": "env-cmd -f .env.live vite build",
+    "build:live": "env-cmd -f .env.prd vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
