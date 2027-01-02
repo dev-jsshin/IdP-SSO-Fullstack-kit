@@ -12,22 +12,10 @@ const CallbackPage: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const code = searchParams.get('code');
-    const state = searchParams.get('state');
-
-    console.log('인가 코드:', code);
-    console.log('State:', state);
-
-    if (code) {
-      console.log('인가 코드 수신 성공. 잠시 후 이동합니다...');
-
-      // setTimeout(() => {
-      //   navigate('/');
-      // }, 1000);
-    } else {
+    if (!searchParams.get('code')) {
       navigate('/login');
     }
-  }, []);
+  }, [searchParams, navigate]);
 
   return (
     <div>
