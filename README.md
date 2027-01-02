@@ -38,7 +38,7 @@ sequenceDiagram
 
 | 폴더 | 내용 |
 |---|---|
-| `IdP-server` | 인증 서버. Java 21, Spring Boot 3.3, JPA |
+| `IdP-server` | 인증 서버. Java 21, Spring Boot 3.5, JPA |
 | `SSO-ui` | 로그인 화면. React 19, TypeScript, Vite |
 | `database` | MySQL 테이블 생성, 테스트 데이터 |
 | `Postman` | 로그인부터 로그아웃까지 API 모음 |
